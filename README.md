@@ -23,8 +23,10 @@ The data generation, entity resolution, and network construction workflow is imp
 ## Repository Contents
 * `prompts.py` – Extracts playlist metadata and target track counts from raw Spotify MPD JSON slices.
 * `generate_ai_playlists.py` – Concurrent Gemini API client generating matched synthetic playlists with Pydantic schema enforcement.
-* `Gephi script.py` – Normalizes artist entities and builds co-occurrence node/edge CSV tables for Gephi.
-* `nodes_1000_ai.csv` & `edges_1000_ai.csv` – Exported network tables for the 1,000 LLM-generated playlists (`MIN_WEIGHT = 3`).
+* `Gephi script (human).py` – Parses human Spotify MPD playlists and exports co-occurrence node and edge tables for Gephi (`MIN_WEIGHT = 3`).
+* `Gephi script (ai).py` – Normalizes artist names from LLM-generated playlists and exports co-occurrence node and edge tables for Gephi (`MIN_WEIGHT = 3`).
+* `nodes_1000_ai.csv` & `edges_1000_ai.csv` – Exported network tables for the 1,000 LLM-generated playlists.
+* `visualization_1000_human_linlog_balance.pdf` & `visualization_1000_ai_linlog_balance.pdf` – Gephi LinLog network visualizations comparing the 1,000 human-curated playlists against the 1,000 LLM-generated playlists.
 
 ### External Input Data
 * **Spotify Million Playlist Dataset (MPD):** Publicly available for research via [AIcrowd](https://www.aicrowd.com/challenges/spotify-million-playlist-dataset-challenge). Due to file size and dataset licensing terms, raw MPD JSON slices (`mpd.slice.*.json`) are excluded from this repository.
